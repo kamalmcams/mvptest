@@ -1,0 +1,71 @@
+/* General container for the master-detail layout */
+.container {
+  display: flex;
+  height: calc(100vh - 100px); /* Full height minus header */
+  padding: 1rem;
+  gap: 1.5rem; /* Space between master and detail panes */
+}
+
+/* Master pane styling */
+.master-pane {
+  flex: 0 0 350px; /* Fixed width for the master list */
+  display: flex;
+  flex-direction: column;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.master-pane h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #333;
+  font-weight: 600;
+}
+
+/* The list itself */
+mat-selection-list {
+  flex-grow: 1; /* Allow the list to take up available space */
+  overflow-y: auto; /* Add scroll for long lists */
+}
+
+.finish-button {
+  margin-top: 1rem; /* Space above the finish button */
+}
+
+/* Detail pane styling */
+.detail-pane {
+  flex-grow: 1; /* Allow the detail pane to take remaining space */
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow-y: auto;
+}
+
+/* Placeholder styling when no strike is selected */
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+  color: #757575;
+}
+
+.placeholder h2 {
+  font-size: 1.8rem;
+  font-weight: 300;
+}
+
+.placeholder a {
+  color: #3f51b5; /* Match primary color */
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.placeholder a:hover {
+  text-decoration: underline;
+}

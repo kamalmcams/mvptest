@@ -1,0 +1,90 @@
+.container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  font-family: 'Roboto', sans-serif;
+  justify-content: space-around;
+}
+
+.list-container {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+.list {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  min-height: 400px;
+  padding: 10px;
+  overflow-y: auto;
+  max-height: 400px;
+}
+
+.available-list {
+  background-color: #f9f9f9;
+}
+
+.support-list {
+  background-color: #e8f5e9; /* Light green */
+}
+
+.resistance-list {
+  background-color: #ffebee; /* Light red */
+}
+
+.list-item {
+  padding: 12px;
+  border: 1px solid #ddd;
+  background-color: white;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  cursor: move;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.list-item:hover {
+  background-color: #f0f0f0;
+}
+
+.level-label {
+  position: absolute;
+  left: 10px;
+  font-weight: bold;
+  color: #333;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Styling for the CDK drag-and-drop placeholders and dragging animations */
+.cdk-drag-preview {
+  box-sizing: border-box;
+  border-radius: 4px;
+  box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
+              0 8px 10px 1px rgba(0, 0, 0, 0.14),
+              0 3px 14px 2px rgba(0, 0, 0, 0.12);
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.2;
+  background: #ccc;
+  border: dotted 3px #999;
+  min-height: 50px;
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.list.cdk-drop-list-dragging .list-item:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}

@@ -1,0 +1,35 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Funds</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    @if (isLoading()) {
+      <div class="spinner-container">
+        <mat-spinner></mat-spinner>
+      </div>
+    } @else if (funds()) {
+      <mat-list>
+        @if (totalBalance(); as total) {
+          <mat-list-item>
+            <span matListItemTitle>{{ total.title }}</span>
+            <span matListItemLine>{{ total.equityAmount | currency:'INR' }}</span>
+          </mat-list-item>
+        }
+        @if (availableBalance(); as available) {
+          <mat-list-item>
+            <span matListItemTitle>{{ available.title }}</span>
+            <span matListItemLine>{{ available.equityAmount | currency:'INR' }}</span>
+          </mat-list-item>
+        }
+        @if (utilizedMargin(); as utilized) {
+          <mat-list-item>
+            <span matListItemTitle>{{ utilized.title }}</span>
+            <span matListItemLine>{{ utilized.equityAmount | currency:'INR' }}</span>
+          </mat-list-item>
+        }
+      </mat-list>
+    } @else {
+      <p>No fund data available.</p>
+    }
+  </mat-card-content>
+</mat-card>

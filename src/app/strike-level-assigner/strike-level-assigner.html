@@ -1,0 +1,47 @@
+<div class="container">
+  <div class="header">
+    <div class="header-content">
+      <h2>Assign Support & Resistance Levels</h2>
+      <p>For each selected strike, choose one unique level. Use the 'clear' icon to reset a strike's assignment.</p>
+    </div>
+    <button mat-stroked-button (click)="clearAllAssignments()">Clear All</button>
+  </div>
+
+  <div class="strike-list">
+    @for (strike of selectedStrikes(); track strike.symbol_id) {
+      <div class="strike-row">
+        <span class="strike-name">{{ strike.company_name }}</span>
+
+        <div class="level-selector" role="radiogroup" [attr.aria-label]="'Assignment for ' + strike.company_name">
+          @for (level of levels; track level) {
+            <label class="radio-label" [class.disabled]="usedLevels().has(level) && assignments()[strike.symbol_id] !== level">
+              <input
+                type="radio"
+                [name]="'level-' + strike.symbol_id"
+                [value]="level"
+                [checked]="assignments()[strike.symbol_id] === level"
+                [disabled]="usedLevels().has(level) && assignments()[strike.symbol_id] !== level"
+                (change)="assignLevel(strike.symbol_id, level)"
+              />
+              <span class="level-text">{{ level }}</span>
+            </label>
+          }
+        </div>
+
+        <button mat-icon-button (click)="clearAssignment(strike.symbol_id)" aria-label="Clear assignment">
+          <mat-icon>clear</mat-icon>
+        </button>
+      </div>
+    }
+  </div>
+
+  <div class="actions">
+    <button 
+      mat-flat-button 
+      color="primary" 
+      (click)="saveConfiguration()" 
+      [disabled]="!isConfigurationValid()">
+      Save Configuration
+    </button>
+  </div>
+</div>

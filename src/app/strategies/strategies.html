@@ -1,0 +1,30 @@
+@if (hasConfig()) {
+  <!-- Toolbar-like display when configuration exists -->
+  <div class="summary-bar">
+    <div class="summary-info">
+      <mat-icon>toc</mat-icon>
+      <span class="index-name">{{ levelConfigService.selectedIndex() | titlecase }}</span>
+      <span class="separator">|</span>
+      <strong>Supports:</strong>
+      <span class="level-details">{{ levelConfigService.supportLevels().join(', ') || 'None' }}</span>
+      <span class="separator">|</span>
+      <strong>Resistances:</strong>
+      <span class="level-details">{{ levelConfigService.resistanceLevels().join(', ') || 'None' }}</span>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="summary-actions">
+      <button mat-button color="primary" routerLink="/"><mat-icon>edit</mat-icon> Edit</button>
+      <button mat-button color="warn" (click)="resetConfig()"><mat-icon>delete_sweep</mat-icon> Reset</button>
+    </div>
+  </div>
+} @else {
+  <!-- Minimal prompt when no configuration is found -->
+  <div class="summary-bar summary-bar-empty">
+    <mat-icon class="no-config-icon">info_outline</mat-icon>
+    <span>No trading configuration is currently set.</span>
+    <div class="spacer"></div>
+    <button mat-flat-button color="primary" routerLink="/">Create Setup</button>
+  </div>
+}

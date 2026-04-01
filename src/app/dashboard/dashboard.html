@@ -1,0 +1,35 @@
+<div class="dashboard-container">
+  <div class="header-section">
+    <h1 class="main-title">S/R Level Dashboard</h1>
+    <p class="subtitle">Your selected strikes, organized by Support and Resistance levels.</p>
+    <div class="header-actions">
+      <button mat-flat-button color="primary" routerLink="/sensex-search">Change Selection</button>
+      <button mat-stroked-button routerLink="/assign-levels">Re-assign Levels</button>
+    </div>
+  </div>
+
+  <div class="levels-grid">
+    @for (level of levelKeys; track level) {
+      @if (levels()[level] && levels()[level].length > 0) {
+        <div class="level-card" [class.resistance]="level.startsWith('R')" [class.support]="level.startsWith('S')">
+          <h3 class="level-title">{{ level }}</h3>
+          <div class="strike-list">
+            @for (strike of levels()[level]; track strike.symbol_id) {
+              <div class="strike-item">
+                <span class="strike-name">{{ strike.company_name }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+  @if (noLevelsAssigned()) {
+    <div class="no-data-message">
+      <h2>No Levels Assigned</h2>
+      <p>You haven't assigned any strikes to S/R levels yet.</p>
+      <button mat-flat-button color="accent" routerLink="/sensex-search">Get Started</button>
+    </div>
+  }
+</div>

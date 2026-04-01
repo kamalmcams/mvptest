@@ -1,0 +1,2 @@
+export const FYERS_APP_ID = 'JBNCC38398-100';
+export const FYERS_SECRET_ID = '0XA2H3AZQ9';

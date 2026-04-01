@@ -1,0 +1,75 @@
+<div class="container" cdkDropListGroup>
+  <!-- Available strikes pool -->
+  <mat-card class="list-container">
+    <mat-card-header>
+      <mat-card-title>Available Strikes</mat-card-title>
+    </mat-card-header>
+    <mat-card-content
+      cdkDropList
+      [id]="availableStrikesListId"
+      [cdkDropListData]="filteredAvailableStrikes()"
+      class="list available-list">
+      @for (strike of filteredAvailableStrikes(); track strike.symbol_id) {
+        <div class="list-item" cdkDrag [cdkDragData]="strike">{{ strike.company_name }}</div>
+      }
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Support levels list -->
+  <mat-card class="list-container">
+    <mat-card-header>
+      <mat-card-title>Support Levels</mat-card-title>
+    </mat-card-header>
+    <mat-card-content
+      cdkDropList
+      [id]="supportListId"
+      [cdkDropListData]="supportLevels()"
+      (cdkDropListDropped)="drop($event)"
+      class="list support-list">
+      @for (level of supportLevels(); track level) {
+        <div 
+          class="list-item" 
+          cdkDrag 
+          [cdkDragData]="level"
+          (contextmenu)="onContextMenu($event, level, 'support')"
+          aria-haspopup="true">
+          {{ level }}
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Resistance levels list -->
+  <mat-card class="list-container">
+    <mat-card-header>
+      <mat-card-title>Resistance Levels</mat-card-title>
+    </mat-card-header>
+    <mat-card-content
+      cdkDropList
+      [id]="resistanceListId"
+      [cdkDropListData]="resistanceLevels()"
+      (cdkDropListDropped)="drop($event)"
+      class="list resistance-list">
+      @for (level of resistanceLevels(); track level) {
+        <div 
+          class="list-item" 
+          cdkDrag 
+          [cdkDragData]="level"
+          (contextmenu)="onContextMenu($event, level, 'resistance')"
+          aria-haspopup="true">
+          {{ level }}
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<!-- Context Menu for deleting levels -->
+<div [style.left]="contextMenuPosition.x" [style.top]="contextMenuPosition.y" style="position: fixed;" [matMenuTriggerFor]="contextMenuRef"></div>
+<mat-menu #contextMenuRef="matMenu">
+  <ng-template matMenuContent let-level="level" let-type="type">
+    <button mat-menu-item (click)="deleteLevel(level, type)">
+      Delete {{ type === 'support' ? 'Support' : 'Resistance' }} Level
+    </button>
+  </ng-template>
+</mat-menu>

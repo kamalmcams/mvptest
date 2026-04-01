@@ -1,0 +1,65 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #sidenav mode="side" opened class="sidenav">
+    <div class="logo-container">
+      <img src="/assets/logo.png" alt="TradeApp Logo" class="logo">
+      <span class="logo-text">TradeApp</span>
+    </div>
+    <mat-nav-list>
+      <!-- Show Login button if not authenticated -->
+      @if (!isAuthenticated()) {
+        <a mat-list-item (click)="login()">
+          <mat-icon>login</mat-icon>
+          <span>Login</span>
+        </a>
+      }
+
+      <!-- Show main navigation and Logout if authenticated -->
+      @if (isAuthenticated()) {
+        <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link">
+          <mat-icon>dashboard</mat-icon>
+          <span>Dashboard</span>
+        </a>
+        <a mat-list-item routerLink="/profile" routerLinkActive="active-link">
+          <mat-icon>account_circle</mat-icon>
+          <span>Profile</span>
+        </a>
+        <a mat-list-item routerLink="/account" routerLinkActive="active-link">
+          <mat-icon>manage_accounts</mat-icon>
+          <span>Account</span>
+        </a>
+        <a mat-list-item routerLink="/support-resistance-setup" routerLinkActive="active-link">
+          <mat-icon>settings</mat-icon>
+          <span>Configure Setup</span>
+        </a>
+        <a mat-list-item routerLink="/sr-level-setup" routerLinkActive="active-link">
+          <mat-icon>model_training</mat-icon>
+          <span>S/R Level Setup</span>
+        </a>
+        <a mat-list-item routerLink="/watchlist" routerLinkActive="active-link">
+          <mat-icon>visibility</mat-icon>
+          <span>Watchlist</span>
+        </a>
+        <a mat-list-item routerLink="/strategies" routerLinkActive="active-link">
+          <mat-icon>add_chart</mat-icon>
+          <span>Add Strategies</span>
+        </a>
+        <a mat-list-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      <button mat-icon-button (click)="sidenav.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span>Trading Dashboard</span>
+    </mat-toolbar>
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,92 @@
+.container {
+  padding: 2rem;
+  max-width: 800px;
+  margin: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+.header-content {
+  flex-grow: 1;
+}
+
+.header h2 {
+  margin-top: 0;
+}
+
+.header p {
+  color: #6c757d;
+}
+
+.strike-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.strike-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+}
+
+.strike-name {
+  flex: 0 0 150px; 
+  font-weight: 500;
+}
+
+.level-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  flex-grow: 1;
+}
+
+.radio-label {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.radio-label .level-text {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.radio-label input[type="radio"] {
+  display: none;
+}
+
+.radio-label input[type="radio"]:checked + .level-text {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.radio-label.disabled {
+  cursor: not-allowed;
+}
+
+.radio-label.disabled .level-text {
+  background-color: #e9ecef;
+  color: #adb5bd;
+  border-color: #dee2e6;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2rem;
+}

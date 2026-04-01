@@ -1,0 +1,68 @@
+<div class="sensex-container">
+  <h2>SENSEX Symbol Details</h2>
+
+  <mat-form-field appearance="fill" class="search-field">
+    <mat-label>Search Options</mat-label>
+    <input matInput [formControl]="searchControl" placeholder="e.g., 87000 CE">
+  </mat-form-field>
+
+  @if (isLoading()) {
+    <div class="loading-indicator">Loading SENSEX data...</div>
+  } @else if (error()) {
+    <div class="error-message">{{ error() }}</div>
+  } @else {
+    <div class="dual-list-container">
+      <div class="list-section">
+        <h3>Call Options (CE)</h3>
+        @if (paginatedCeResults().length > 0) {
+          <mat-selection-list>
+            @for (symbol of paginatedCeResults(); track symbol.symbol_id) {
+              <mat-list-option [value]="symbol" (click)="onStrikeSelected(symbol)">
+                <div class="symbol-option-content">
+                  <span class="company-name">{{ symbol.company_name }}</span>
+                </div>
+              </mat-list-option>
+            }
+          </mat-selection-list>
+
+          <mat-paginator
+            [length]="ceResults().length"
+            [pageSize]="cePageSize()"
+            [pageSizeOptions]="[5, 10, 25, 100]"
+            (page)="handleCePageEvent($event)">
+          </mat-paginator>
+        } @else {
+          <div class="no-results">No Call Options found.</div>
+        }
+      </div>
+
+      <div class="list-section">
+        <h3>Put Options (PE)</h3>
+        @if (paginatedPeResults().length > 0) {
+          <mat-selection-list>
+            @for (symbol of paginatedPeResults(); track symbol.symbol_id) {
+              <mat-list-option [value]="symbol" (click)="onStrikeSelected(symbol)">
+                <div class="symbol-option-content">
+                  <span class="company-name">{{ symbol.company_name }}</span>
+                </div>
+              </mat-list-option>
+            }
+          </mat-selection-list>
+
+          <mat-paginator
+            [length]="peResults().length"
+            [pageSize]="pePageSize()"
+            [pageSizeOptions]="[5, 10, 25, 100]"
+            (page)="handlePePageEvent($event)">
+          </mat-paginator>
+        } @else {
+          <div class="no-results">No Put Options found.</div>
+        }
+      </div>
+    </div>
+  }
+</div>
+
+<button mat-fab color="primary" class="fab-bottom-right" [routerLink]="['/assign-levels']">
+  <mat-icon>checklist</mat-icon>
+</button>

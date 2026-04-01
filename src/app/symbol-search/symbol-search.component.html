@@ -1,0 +1,14 @@
+<div class="search-container">
+  <input type="text" [formControl]="searchControl" placeholder="Search for a symbol..." class="search-input" [disabled]="symbolMasterService.isSyncing()">
+  <button (click)="forceResync()" [disabled]="symbolMasterService.isSyncing()" class="resync-button">Force Resync</button>
+  @if (symbolMasterService.isSyncing()) {
+    <div class="syncing-indicator">Preparing symbol data, please wait...</div>
+  } @else if (isLoading()) {
+    <div class="loading-indicator">Loading...</div>
+  }
+  <ul class="results-list">
+    @for (symbol of searchResults(); track symbol.symbol_id) {
+      <li class="result-item">{{ symbol.symbol }} - {{ symbol.company_name }}</li>
+    }
+  </ul>
+</div>

@@ -1,0 +1,10 @@
+mat-card {
+  margin: 20px;
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100px;
+}

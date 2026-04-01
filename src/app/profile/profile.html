@@ -1,0 +1,18 @@
+<div class="profile-container">
+  @if (profile(); as userProfile) {
+    @if (userProfile.data; as profileData) {
+      <mat-card class="profile-card">
+        <mat-card-header>
+          <mat-card-title>Profile</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p><strong>Name:</strong> {{ profileData.name }}</p>
+          <p><strong>Email:</strong> {{ profileData.email_id }}</p>
+          <p><strong>Client ID:</strong> {{ profileData.fy_id }}</p>
+          <p><strong>Display Name:</strong> {{ profileData.display_name }}</p>
+          <p><strong>Mobile Number:</strong> {{ profileData.mobile_number }}</p>
+        </mat-card-content>
+      </mat-card>
+    }
+  }
+</div>

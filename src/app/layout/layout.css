@@ -1,0 +1,63 @@
+.sidenav-container {
+  height: 100vh;
+}
+
+.sidenav {
+  width: 250px;
+  background-color: #f4f6f8;
+  border-right: 1px solid #e0e0e0;
+  padding-top: 1rem;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem 1rem;
+}
+
+.logo {
+  height: 35px;
+  margin-right: 12px;
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.mat-nav-list a {
+  display: flex;
+  align-items: center;
+  color: #555;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+  line-height: normal;
+}
+
+.mat-nav-list a .mat-icon {
+  margin-right: 15px;
+  vertical-align: middle;
+}
+
+.mat-nav-list a:hover {
+  background-color: #e8ecf1;
+}
+
+.mat-nav-list .active-link {
+  background-color: #d1e3ff;
+  color: #0056b3;
+}
+
+.mat-nav-list .active-link .mat-icon {
+  color: #0056b3;
+}
+
+.main-content {
+  padding: 2rem;
+  background-color: #eef2f5;
+}
+
+.mat-toolbar {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}

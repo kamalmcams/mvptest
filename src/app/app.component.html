@@ -1,0 +1,10 @@
+<mat-toolbar color="primary">
+  <span>Fyers Angular App</span>
+  <a mat-button routerLink="/assign-levels">Assign Levels</a>
+  <span class="spacer"></span>
+  <button mat-icon-button (click)="logout()">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
+
+<router-outlet></router-outlet>

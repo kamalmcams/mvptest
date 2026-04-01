@@ -1,0 +1,31 @@
+<div class="container">
+  <!-- Master View: List of selected strikes -->
+  <!-- <div class="master-pane">
+    <h2>Selected Strikes</h2>
+    <mat-selection-list #strikeList [multiple]="false" (selectionChange)="selectStrike(strikeList.selectedOptions.selected[0].value)">
+      @for (strike of strikeSelectionService.selectedSymbols(); track strike.symbol_id) {
+        <mat-list-option [value]="strike" [selected]="strike.symbol_id === selectedStrike()?.symbol_id">
+          {{ strike.company_name }}
+        </mat-list-option>
+      }
+    </mat-selection-list>
+    <button mat-flat-button color="accent" (click)="finish()" class="finish-button">Finish Setup</button>
+  </div> -->
+
+  <!-- Detail View: The S/R Level Setup for the selected strike -->
+  <div class="detail-pane">
+    @if (selectedStrike(); as strike) {
+      <app-sr-level-setup
+        [supportLevels]="levelConfigService.getLevelsForStrike(getStrikeIdAsString(strike.symbol_id)).support"
+        [resistanceLevels]="levelConfigService.getLevelsForStrike(getStrikeIdAsString(strike.symbol_id)).resistance"
+        (levelsChanged)="onLevelsChanged($event)">
+      </app-sr-level-setup>
+    } @else {
+      <div class="placeholder">
+        <h2>No Strike Selected</h2>
+        <p>Please select a strike from the list on the left to configure its support and resistance levels.</p>
+        <p>If the list is empty, please go to the <a routerLink="/sensex-search">SENSEX Search</a> page to add strikes.</p>
+      </div>
+    }
+  </div>
+</div>
